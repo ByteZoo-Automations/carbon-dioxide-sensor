@@ -29,8 +29,8 @@ const measurements = [
 
 // Level: the device's Green / Amber / Red decision (Multistate Input, endpoint 2, the only cluster of its kind, so its property
 // keeps the plain name 'level' through multiEndpointSkip).
-// The ESP Zigbee stack declares the Multistate Input present value non-reportable, so configuring reporting on it fails and
-// would abort the rest of the configure sequence; the device reports every level change itself, which only needs the binding below.
+// The device reports the level itself, addressed to the coordinator: on every change and once a minute. Zigbee2MQTT therefore
+// configures no reporting for it, although the present value is a reportable attribute on the ESP Zigbee stack.
 const level = withIcon(enumLookup({
     name: 'level',
     lookup: levelLookup,
@@ -42,8 +42,8 @@ const level = withIcon(enumLookup({
 }), LEVEL_ICON);
 
 // Thresholds: settable, kept by the device across power cycles (Analog Output, endpoints 3 and 4).
-// The device reports a setting itself when it corrects a rejected value or after a join, so the clusters are bound below but
-// no reporting is configured (the Analog and Binary Output present values are not reportable on the ESP Zigbee stack either).
+// The device reports a setting itself, addressed to the coordinator, when it corrects a rejected value and after a join, so no
+// reporting is configured for the settings either (the Analog and Binary Output present values are reportable attributes too).
 const thresholds = withIcon(numeric({
     name: 'threshold',
     cluster: 'genAnalogOutput',
@@ -162,7 +162,9 @@ const ledIndication = withIcon(binary({
     reporting: false,
 }), LED_ICON);
 
-// Bind the level and settings endpoints, so that the reports the device sends on its own reach Zigbee2MQTT
+// Bind the level and settings clusters to the coordinator, which gives the attribute reporting of the device's Zigbee stack a
+// destination on these clusters. The device's own reports do not go through the bindings: the firmware addresses them to the
+// coordinator.
 const bindings = {
     configure: [
         setupConfigureForBinding('genMultistateInput', 'input', ['status']),

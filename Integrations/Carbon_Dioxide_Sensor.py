@@ -63,9 +63,9 @@ builder = QuirkBuilder(MANUFACTURER, MODEL).friendly_name(model="Carbon Dioxide 
 # The CO2 concentration, the temperature and the humidity come from the standard measurement clusters on endpoint 1
 # through ZHA's own sensors, so they need no entry here. The entries below cover the level and the settings.
 
-# Level: the device's Green / Amber / Red decision, plus Warmup and Fault. The ESP Zigbee stack declares the Multistate
-# Input present value non-reportable, so the configure-reporting step fails harmlessly; the reporting configuration still
-# binds the cluster, which the device's own level reports need.
+# Level: the device's Green / Amber / Red decision, plus Warmup and Fault. The device reports every level change itself,
+# addressed to the coordinator, and resends the level once a minute. The reporting configuration binds the cluster and
+# asks the device's Zigbee stack to report the present value as well, which the stack declares reportable.
 builder = builder.prevent_default_entity_creation(
     endpoint_id=LEVEL_ENDPOINT, cluster_id=MultistateInput.cluster_id, function=is_default_entity
 ).enum(
@@ -80,9 +80,10 @@ builder = builder.prevent_default_entity_creation(
     fallback_name="Level",
 )
 
-# Thresholds in ppm: settable, kept by the device across power cycles (amber must stay below red). The reporting
-# configuration also binds the cluster, so that the device can report a value it corrected (rejected write) and the
-# saved values after a join.
+# Thresholds in ppm: settable, kept by the device across power cycles (amber must stay below red). The device itself
+# reports a value it corrected (rejected write) and the saved values after a join, addressed to the coordinator; the
+# reporting configuration binds the cluster and asks the device's Zigbee stack to report the value as well (on change
+# and at least every 15 minutes).
 for name, endpoint_id in THRESHOLD_ENDPOINTS.items():
     builder = builder.prevent_default_entity_creation(
         endpoint_id=endpoint_id, cluster_id=AnalogOutput.cluster_id, function=is_default_entity
