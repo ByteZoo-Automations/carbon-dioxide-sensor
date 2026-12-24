@@ -12,7 +12,7 @@ The device is a single box: a small custom circuit board in a 3D-printed case th
 * Sensor: A Sensirion SCD41 on a ready-made four-pin module, soldered onto a header at the far end of the board, away from the warmth of the radio module. The SCD41 measures carbon dioxide directly, by infrared absorption, rather than estimating it from other gases as cheap "eCO2" sensors do, with a specified accuracy of 50 ppm plus 2.5 % of the reading in normal indoor air. It measures the temperature and the relative humidity as well. In the case the sensor sits in its own small compartment under an air window in the cover.
 * Indicators: Three 5 mm LEDs, red, amber and green, in the top of the cover.
 
-Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the case, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.3 and revision A of the circuit board. The design sources of the circuit board and the case and the source code of the firmware are not included.
+Everything needed to build the device is in this repository: the [Gerber files](./Gerbers) for the circuit board, the [print files](./Parts) for the case, the [prebuilt firmware](./Binaries), the [Home Assistant and Zigbee2MQTT definitions](./Integrations), and the [assembly diagram and the board polarity guide](./Guides). The files are firmware version 1.0.4 and revision A of the circuit board. The design sources of the circuit board and the case and the source code of the firmware are not included.
 
 ## Features
 
